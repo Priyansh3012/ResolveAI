@@ -44,6 +44,69 @@ const request = async (url, options, fallbackMessage) => {
     return parseResponse(response, fallbackMessage);
 };
 
+// Signup user.
+export const signupUser = async (
+    name,
+    email,
+    password,
+    organizationName
+) => {
+    return request(
+        `${API_URL}/auth/signup`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                organizationName
+            })
+        },
+        "Signup failed. Please try again."
+    );
+};
+
+// Verify email OTP.
+export const verifyEmailOtp = async (email, otp) => {
+    return request(
+        `${API_URL}/auth/verify-otp`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                email,
+                otp
+            })
+        },
+        "OTP verification failed. Please try again."
+    );
+};
+
+// Resend email OTP.
+export const resendEmailOtp = async (email) => {
+    return request(
+        `${API_URL}/auth/resend-otp`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                email
+            })
+        },
+        "Unable to resend OTP. Please try again."
+    );
+};
+
 // Login user.
 export const loginUser = async (email, password) => {
     return request(
@@ -83,5 +146,41 @@ export const logoutUser = async () => {
             credentials: "include"
         },
         "Logout failed. Please try again."
+    );
+};
+
+// Validate Agent invitation
+export const validateInvitation = async (token) => {
+    return request(
+        `${API_URL}/invitations/validate`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({ token })
+        },
+        "Invalid or expired invitation."
+    );
+};
+
+// Accept Agent invitation
+export const acceptInvitation = async (token, name, password) => {
+    return request(
+        `${API_URL}/invitations/accept`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                token,
+                name,
+                password
+            })
+        },
+        "Unable to accept invitation."
     );
 };

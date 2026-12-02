@@ -6,6 +6,7 @@ import TicketList from "./TicketList";
 import TicketDetails from "./TicketDetails";
 import TicketFilters from "./TicketFilters";
 import DashboardStats from "./DashboardStats";
+import AgentManagement from "./AgentManagement";
 
 import { getDashboardStats } from "../services/dashboardService";
 import {
@@ -451,6 +452,9 @@ function Dashboard({ user, onMessage }) {
             )}
           </section>
         )}
+
+        {/* Admin Agent Management */}
+        {isAdmin && <AgentManagement onMessage={onMessage} />}
 
         {/* Create ticket */}
         <section className="mt-8 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">

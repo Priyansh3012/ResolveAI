@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { loginUser } from "../services/authService";
 
 function Login({ onLogin, onMessage }) {
@@ -150,6 +152,19 @@ function Login({ onLogin, onMessage }) {
                     {loading ? "Signing in..." : "Sign in"}
                 </button>
             </form>
+
+            {/* Signup Link */}
+            <div className="mt-6 text-center">
+                <p className="text-sm text-gray-600">
+                    Don't have an account?{" "}
+                    <Link
+                        to="/signup"
+                        className="font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                    >
+                        Create account
+                    </Link>
+                </p>
+            </div>
 
             {/* Footer */}
             <div className="mt-8 border-t border-gray-100 pt-5 text-center">

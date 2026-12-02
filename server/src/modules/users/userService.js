@@ -1,6 +1,5 @@
-
-const bcrypt = require("bcryptjs");
 const User = require("../auth/authModel");
+const { sendInvitation } = require("../invitations/invitationService");
 
 // Get agents belonging to the same organization
 const getAgents = async (organizationId) => {
@@ -8,61 +7,16 @@ const getAgents = async (organizationId) => {
         organizationId,
         role: "agent"
     })
-        .select("_id name email")
+        .select("_id name email isEmailVerified")
         .sort({ name: 1 });
 };
 
-// Create an agent within the admin's organization
-const createAgent = async (data, organizationId) => {
-    const { name, email, password } = data;
-
-    if (
-        typeof name !== "string" ||
-        !name.trim() ||
-        typeof email !== "string" ||
-        !email.trim() ||
-        typeof password !== "string" ||
-        password.length < 8
-    ) {
-        const error = new Error(
-            "Name, email, and password (minimum 8 characters) are required"
-        );
-        error.statusCode = 400;
-        throw error;
-    }
-
-    const normalizedEmail = email.trim().toLowerCase();
-
-    const existingUser = await User.findOne({
-        email: normalizedEmail
-    });
-
-    if (existingUser) {
-        const error = new Error("User already exists");
-        error.statusCode = 409;
-        throw error;
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    const agent = await User.create({
-        name: name.trim(),
-        email: normalizedEmail,
-        password: hashedPassword,
-        role: "agent",
-        organizationId
-    });
-
-    return {
-        _id: agent._id,
-        name: agent.name,
-        email: agent.email,
-        role: agent.role,
-        organizationId: agent.organizationId
-    };
+// Send invitation to an Agent
+const inviteAgent = async (email, admin) => {
+    return await sendInvitation(email, admin);
 };
 
 module.exports = {
     getAgents,
-    createAgent
+    inviteAgent
 };

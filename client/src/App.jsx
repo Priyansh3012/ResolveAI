@@ -2,10 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import Login from "./components/Login";
+import Signup from "./components/Signup";
+import VerifyOtp from "./components/VerifyOtp";
 import Navbar from "./components/Navbar";
 import Dashboard from "./components/Dashboard";
 
 import { getMe } from "./services/authService";
+import AcceptInvitation from "./components/AcceptInvitation";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -130,7 +133,6 @@ function App() {
 
     return (
       <div className="pointer-events-none fixed right-4 top-4 z-[100] w-[calc(100%-2rem)] max-w-md sm:right-6 sm:top-6">
-        {" "}
         <div
           role={isError ? "alert" : "status"}
           aria-live={isError ? "assertive" : "polite"}
@@ -174,7 +176,8 @@ function App() {
     );
   }
 
-  const loginPage = (
+  // Shared authentication page layout.
+  const authLayout = (component) => (
     <div className="flex min-h-screen items-center justify-center px-4 py-8">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
@@ -189,7 +192,7 @@ function App() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-          <Login onLogin={handleLogin} onMessage={handleMessage} />
+          {component}
         </div>
       </div>
     </div>
@@ -212,13 +215,52 @@ function App() {
           element={<Navigate to={loggedIn ? "/dashboard" : "/login"} replace />}
         />
 
-        {/* Login route */}
+        {/* Login */}
         <Route
           path="/login"
-          element={loggedIn ? <Navigate to="/dashboard" replace /> : loginPage}
+          element={
+            loggedIn ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              authLayout(
+                <Login onLogin={handleLogin} onMessage={handleMessage} />,
+              )
+            )
+          }
         />
 
-        {/* Protected dashboard route */}
+        {/* Signup */}
+        <Route
+          path="/signup"
+          element={
+            loggedIn ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              authLayout(<Signup onMessage={handleMessage} />)
+            )
+          }
+        />
+        {/* Public Agent Invitation Acceptance */}
+        <Route
+          path="/accept-invitation"
+          element={authLayout(<AcceptInvitation onMessage={handleMessage} />)}
+        />
+
+        {/* OTP Verification */}
+        <Route
+          path="/verify-otp"
+          element={
+            loggedIn ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              authLayout(
+                <VerifyOtp onLogin={handleLogin} onMessage={handleMessage} />,
+              )
+            )
+          }
+        />
+
+        {/* Protected dashboard */}
         <Route
           path="/dashboard"
           element={loggedIn ? dashboardPage : <Navigate to="/login" replace />}

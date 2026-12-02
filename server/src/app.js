@@ -9,6 +9,7 @@ const commentRoutes = require("./routes/commentRoutes");
 const userRoutes = require("./routes/userRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const aiRoutes = require("./routes/aiRoutes");
+const invitationRoutes = require("./routes/invitationRoutes");
 
 const errorMiddleware = require("./middleware/errorMiddleware");
 
@@ -25,6 +26,8 @@ const allowedOrigins = (
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
+
+console.log("Allowed CORS origins:", allowedOrigins);    
 
 app.use(
     cors({
@@ -48,11 +51,15 @@ app.get("/", (req, res) => {
 
 // API routes
 app.use("/api/auth", authRoutes);
+app.get("/debug-route", (req, res) => {
+    res.json({ success: true, message: "App route working" });
+});
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/invitations", invitationRoutes);
 
 // Error handler must come after routes
 app.use(errorMiddleware);

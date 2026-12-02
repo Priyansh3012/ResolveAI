@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema(
@@ -5,7 +6,7 @@ const userSchema = new mongoose.Schema(
         name: {
             type: String,
             required: true,
-            trim: true
+            trim: true,
         },
 
         email: {
@@ -13,28 +14,53 @@ const userSchema = new mongoose.Schema(
             required: true,
             unique: true,
             lowercase: true,
-            trim: true
+            trim: true,
         },
 
         password: {
             type: String,
-            required: true
+            required: true,
         },
 
         role: {
             type: String,
             enum: ["admin", "agent"],
-            required: true
+            required: true,
         },
 
         organizationId: {
             type: mongoose.Schema.Types.ObjectId,
             required: true,
-            ref: "Organization"     // Foreign key reference to the Organization model
-        }
+            ref: "Organization",
+        },
+
+        isEmailVerified: {
+            type: Boolean,
+            default: false,
+        },
+
+        emailOtpHash: {
+            type: String,
+            default: undefined,
+        },
+
+        emailOtpExpiresAt: {
+            type: Date,
+            default: undefined,
+        },
+
+        emailOtpAttempts: {
+            type: Number,
+            default: 0,
+        },
+
+        emailOtpLastSentAt: {
+            type: Date,
+            default: undefined,
+        },
     },
     {
-        timestamps: true
+        timestamps: true,
     }
 );
 

@@ -1,3 +1,5 @@
+// Get agents from the authenticated admin's organization.
+
 import API_URL from "./api";
 
 // Parse API responses and handle HTTP errors consistently.
@@ -36,4 +38,18 @@ export const getAgents = async () => {
     });
 
     return parseResponse(response, "Failed to fetch agents");
+};
+
+// Send an invitation to an Agent.
+export const inviteAgent = async (email) => {
+    const response = await fetch(`${API_URL}/users/invite`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email })
+    });
+
+    return parseResponse(response, "Failed to send invitation");
 };

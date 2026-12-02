@@ -7,20 +7,20 @@ const authorize = require("../middleware/roleMiddleware");
 
 const router = express.Router();
 
-// Only Admins can create Agents.
+// Only Admins can invite Agents.
 router.post(
-  "/",
-  protect,
-  authorize("admin"),
-  userController.createAgent
+    "/invite",
+    protect,
+    authorize("admin"),
+    userController.inviteAgent
 );
 
 // Only Admins can fetch Agents in their organization.
 router.get(
-  "/agents",
-  protect,
-  authorize("admin"),
-  userController.getAgents
+    "/agents",
+    protect,
+    authorize("admin"),
+    userController.getAgents
 );
 
 module.exports = router;

@@ -26,11 +26,33 @@ const signup = async (req, res, next) => {
             organizationName
         );
 
-        res.cookie("token", result.token, COOKIE_OPTIONS);
-
         res.status(201).json({
             success: true,
-            message: "Signup successful",
+            message: result.message,
+            email: result.email,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+const verifyEmailOtp = async (req, res, next) => {
+    try {
+        const { email, otp } = req.body;
+
+        if (!email || !otp || !/^\d{6}$/.test(String(otp))) {
+            const error = new Error("Valid email and 6-digit OTP are required");
+            error.statusCode = 400;
+            throw error;
+        }
+
+        const result = await authService.verifyEmailOtp(email, String(otp));
+
+        res.cookie("token", result.token, COOKIE_OPTIONS);
+
+        res.status(200).json({
+            success: true,
+            message: "Email verified successfully",
             user: {
                 id: result.user._id,
                 name: result.user.name,
@@ -38,6 +60,27 @@ const signup = async (req, res, next) => {
                 role: result.user.role,
                 organizationId: result.user.organizationId,
             },
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+const resendEmailOtp = async (req, res, next) => {
+    try {
+        const { email } = req.body;
+
+        if (!email) {
+            const error = new Error("Email is required");
+            error.statusCode = 400;
+            throw error;
+        }
+
+        const result = await authService.resendEmailOtp(email);
+
+        res.status(200).json({
+            success: true,
+            message: result.message,
         });
     } catch (error) {
         next(error);
@@ -111,6 +154,8 @@ const getMe = async (req, res, next) => {
 
 module.exports = {
     signup,
+    verifyEmailOtp,
+    resendEmailOtp,
     login,
     logout,
     getMe,
