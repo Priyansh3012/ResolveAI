@@ -6,6 +6,7 @@ import Signup from "./components/Signup";
 import VerifyOtp from "./components/VerifyOtp";
 import Navbar from "./components/Navbar";
 import Dashboard from "./components/Dashboard";
+import Home from "./components/Home";
 
 import { getMe } from "./services/authService";
 import AcceptInvitation from "./components/AcceptInvitation";
@@ -212,7 +213,7 @@ function App() {
         {/* Root URL */}
         <Route
           path="/"
-          element={<Navigate to={loggedIn ? "/dashboard" : "/login"} replace />}
+          element={loggedIn ? <Navigate to="/dashboard" replace /> : <Home />}
         />
 
         {/* Login */}
@@ -275,7 +276,7 @@ function App() {
         {/* Unknown frontend URLs */}
         <Route
           path="*"
-          element={<Navigate to={loggedIn ? "/dashboard" : "/login"} replace />}
+          element={<Navigate to={loggedIn ? "/dashboard" : "/"} replace />}
         />
       </Routes>
 
